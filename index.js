@@ -16,11 +16,11 @@ document.body.appendChild(renderer.domElement);
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true;
 
-const geometry = new THREE.SphereGeometry(2);
+const geometry = new THREE.SphereGeometry(1.5);
 const lineMat = new THREE.LineBasicMaterial({ 
   color: 0xffffff,
   transparent: true,
-  opacity: 0.4, 
+  opacity: 0.6, 
 });
 const edges = new THREE.EdgesGeometry(geometry, 1);
 const line = new THREE.LineSegments(edges, lineMat);
@@ -38,7 +38,7 @@ fetch('./geojson/ne_110m_land.json')
     const data = JSON.parse(text);
     const countries = drawThreeGeo({
       json: data,
-      radius: 2,
+      radius: 1.5,
       materialOptions: {
         color: 0x80FF80,
       },
